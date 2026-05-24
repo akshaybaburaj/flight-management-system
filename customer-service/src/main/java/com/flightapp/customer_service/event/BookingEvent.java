@@ -1,4 +1,5 @@
 package com.flightapp.customer_service.event;
+import com.flightapp.customer_service.event.BookingEvent;
 
 import java.time.LocalDate;
 
@@ -8,13 +9,14 @@ public class BookingEvent {
     private String firstName;
     private String lastName;
     private String flightNumber;
-    private LocalDate flightDate;
+    private String flightDate;
+    private Double amount; // ✅ ADD THIS
 
     // 🔹 Constructors
     public BookingEvent() {}
 
     public BookingEvent(String pnr, String firstName, String lastName,
-                        String flightNumber, LocalDate flightDate) {
+                        String flightNumber, String flightDate) {
         this.pnr = pnr;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -35,6 +37,15 @@ public class BookingEvent {
     public String getFlightNumber() { return flightNumber; }
     public void setFlightNumber(String flightNumber) { this.flightNumber = flightNumber; }
 
-    public LocalDate getFlightDate() { return flightDate; }
-    public void setFlightDate(LocalDate flightDate) { this.flightDate = flightDate; }
+    public String getFlightDate() { return flightDate; }
+    public void setFlightDate(String flightDate) { this.flightDate = flightDate; }
+
+    // ✅ Getter and Setter for amount
+    public Double getAmount() {
+        return amount;
+    }
+
+    public void setAmount(Double amount) {
+        this.amount = amount;
+    }
 }

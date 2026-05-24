@@ -3,10 +3,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.flightapp.payment_service.event.PaymentEvent;
-import com.flightapp.payment_service.producer.PaymentProducer;
+import com.flightapp.payment_service.kafka.PaymentProducer;
 import com.stripe.Stripe;
 import com.stripe.model.checkout.Session;
 import com.stripe.param.checkout.SessionCreateParams;
@@ -23,15 +24,15 @@ public class PaymentController {
     private String apiKey;
 
     @GetMapping("/create-session")
-public void createSession(HttpServletResponse response) throws Exception {
+public void createSession(@RequestParam String pnr, HttpServletResponse response) throws Exception {
 
     Stripe.apiKey = apiKey;
 
     SessionCreateParams params =
             SessionCreateParams.builder()
                     .setMode(SessionCreateParams.Mode.PAYMENT)
-                    .setSuccessUrl("http://localhost:8084/success")
-                    .setCancelUrl("http://localhost:8084/cancel")
+                    .setSuccessUrl("http://localhost:8084/payment/success?pnr=" + pnr)
+                    .setCancelUrl("http://localhost:8084/payment/cancel?pnr=" + pnr)
                     .addLineItem(
                             SessionCreateParams.LineItem.builder()
                                     .setQuantity(1L)
@@ -56,21 +57,24 @@ public void createSession(HttpServletResponse response) throws Exception {
     response.sendRedirect(session.getUrl());
 }
 @GetMapping("/success")
-public String paymentSuccess() {
+public String paymentSuccess(@RequestParam String pnr) {
+
+    // 🔥 ADD THIS LOG
+    System.out.println("🔥 SUCCESS ENDPOINT HIT FOR PNR = " + pnr);
 
     PaymentEvent event = new PaymentEvent();
-    event.setPnr("P123"); // TEMP (we improve later)
+    event.setPnr(pnr); // TEMP (we improve later)
     event.setStatus("SUCCESS");
 
-    paymentProducer.sendPaymentSuccess(event);
+   paymentProducer.sendPaymentSuccess(event);
 
     return "Payment Successful!";
 }
 @GetMapping("/cancel")
-public String paymentFailed() {
+public String paymentFailed(@RequestParam String pnr) {
 
     PaymentEvent event = new PaymentEvent();
-    event.setPnr("P123"); // TEMP
+    event.setPnr(pnr); // TEMP
     event.setStatus("FAILED");
 
     paymentProducer.sendPaymentFailed(event);

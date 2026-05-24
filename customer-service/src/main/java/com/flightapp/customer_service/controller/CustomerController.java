@@ -5,6 +5,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import com.flightapp.customer_service.entity.Customer;
+import com.flightapp.customer_service.event.BookingEvent;
+import com.flightapp.customer_service.kafka.BookingProducer;
 import com.flightapp.customer_service.service.CustomerService;
 
 import org.springframework.ui.Model;
@@ -13,6 +15,9 @@ import org.springframework.ui.Model;
 @RequestMapping("/customer")
 public class CustomerController {
 
+    @Autowired
+    private BookingProducer bookingProducer;
+    
     @Autowired
     private CustomerService customerService;
 
@@ -27,11 +32,20 @@ public class CustomerController {
        
        // ✅ Save customer and get saved object
         Customer saved = customerService.saveCustomer(customer);
-        model.addAttribute("pnr", saved.getPnr());
+        //model.addAttribute("pnr", saved.getPnr());
+        
 
         // 🔹 Send ALL customers (for table)
         model.addAttribute("customers", customerService.getAllCustomers());
 
-        return "create-customer";
-    }
+        // ✅ CREATE EVENT
+    BookingEvent event = new BookingEvent();
+    event.setPnr(saved.getPnr());
+    event.setAmount(saved.getAmount()); // make sure amount exists
+
+    // ✅ SEND TO KAFKA
+   // bookingProducer.sendBookingEvent(event);
+
+    return "redirect:http://localhost:8084/payment/create-session?pnr=" + saved.getPnr();
+}
 }

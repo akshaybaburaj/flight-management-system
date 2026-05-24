@@ -15,9 +15,10 @@ public class CustomerService {
     private CustomerRepository customerRepository;
     @Autowired
     private BookingProducer bookingProducer;
-
     public Customer saveCustomer(Customer customer) {
 
+    // Set initial booking status as PENDING until payment is completed
+    customer.setStatus("PENDING");
         // 🔹 Generate PNR (simple unique)
         String pnr = "PNR" + System.currentTimeMillis();
 
@@ -32,7 +33,8 @@ public class CustomerService {
             saved.getFirstName(),
             saved.getLastName(),
             saved.getFlightNumber(),
-            saved.getFlightDate()
+            saved.getFlightDate().toString()
+            
     );
 
     // 🔥 SEND TO KAFKA
@@ -43,5 +45,14 @@ public class CustomerService {
     }
     public List<Customer> getAllCustomers() {
     return customerRepository.findAll();
+}
+public void updateStatus(String pnr, String status) {
+
+    Customer customer = customerRepository.findById(pnr).orElse(null);
+
+    if (customer != null) {
+        customer.setStatus(status);
+        customerRepository.save(customer);
+    }
 }
 }

@@ -193,7 +193,14 @@
     <!-- Token -->
     <input type="hidden" name="token" th:value="${token}">
 
-    <button class="btn" type="submit">Generate PNR & Book</button>
+    <button class="btn" type="submit">Proceed to payment</button>
+    
+
+<script>
+function pay(pnr) {
+    window.location.href = "http://localhost:8084/payment/create-session?pnr=" + pnr;
+}
+</script>
 
   </form>
 
