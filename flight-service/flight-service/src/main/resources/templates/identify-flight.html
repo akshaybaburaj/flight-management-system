@@ -437,8 +437,7 @@
           <h3>Search Flight</h3>
 
           <!-- OPTION A: single form with multiple filters -->
-          <form th:action="@{/flight/identify-flight}" method="get">
-            <input type="hidden" name="token" th:value="${token}" />
+          <form th:action="@{/identify-flight}" method="get">
             <div class="row">
               <div class="field">
                 <label>Search Type</label>
@@ -492,13 +491,8 @@
         <div class="card">
           <h3>Result</h3>
 
-          <!-- 🔴 Show message ONLY when no flights and no single flight -->
-<div th:if="${message != null}" 
-style="color:#ff6a7a; margin-bottom:10px;">
-<p th:text="${message}"></p>     
-  </div>
           <!-- Default state -->
-         <div th:if="${flight == null and (flights == null or #lists.isEmpty(flights)) and message == null}">
+          <div th:if="${flight == null}">
             <span class="badge"><span class="dot"></span> Awaiting search</span>
             <div class="result">
               Enter flight details and click <strong style="color:var(--text);">Search</strong>.
@@ -507,44 +501,43 @@ style="color:#ff6a7a; margin-bottom:10px;">
           </div>
 
           <!-- When flight is available from controller -->
-          <div th:if="${flight != null and message == null}">
+          <div th:if="${flight != null}">
             <span class="badge"><span class="dot"></span> Flight matched</span>
 
             <div class="kv">
               <div class="k">Flight No</div>
-              <div class="v" th:text="${flight.flightNumber}">IA-302</div>
+              <div class="v" th:text="${flight.flightNo}">IA-302</div>
 
               <div class="k">Date</div>
-              <div class="v" th:text="${flight.flightDate}">2026-01-17</div>
+              <div class="v" th:text="${flight.date}">2026-01-17</div>
 
               <div class="k">Route</div>
               <div class="v">
-                <span th:text="${flight.source}">DEL</span> → <span th:text="${flight.destination}">BOM</span>
+                <span th:text="${flight.from}">DEL</span> → <span th:text="${flight.to}">BOM</span>
               </div>
 
               <div class="k">Departure</div>
               <div class="v" th:text="${flight.departureTime}">10:30</div>
-<!--
+
               <div class="k">Gate</div>
               <div class="v" th:text="${flight.gate}">A12</div>
 
               <div class="k">Status</div>
               <div class="v" th:text="${flight.status}">On Time</div>
             </div>
--->
+
             <div class="actions" style="margin-top:14px;">
-              <a class="btn btn-primary" th:href="@{/boarding(flightNumber=${flight.flightNumber},date=${flight.flightDate})}">
+              <a class="btn btn-primary" th:href="@{/boarding(flightNo=${flight.flightNo},date=${flight.date})}">
                 Proceed to Boarding
               </a>
-              <a class="btn btn-ghost" th:href="@{/assign-gate(flightNumber=${flight.flightNumber},date=${flight.flightDate})}">
+              <a class="btn btn-ghost" th:href="@{/assign-gate(flightNo=${flight.flightNo},date=${flight.date})}">
                 Assign / Update Gate
               </a>
             </div>
           </div>
           
-
           <!-- 🔥 NEW: Multiple flights table -->
-<div th:if="${flights != null and !#lists.isEmpty(flights) and message == null}">
+<div th:if="${flights != null}">
   <span class="badge"><span class="dot"></span> Multiple Flights Found</span>
 
   <div style="margin-top:12px; overflow-x:auto;">

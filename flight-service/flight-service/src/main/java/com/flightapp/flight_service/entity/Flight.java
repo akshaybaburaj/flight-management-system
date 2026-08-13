@@ -18,7 +18,6 @@ public class Flight {
     private String airline;
     private String source;
     private String destination;
-    private String flightDate;
 
     private String departureTime;
     private String arrivalTime;
@@ -75,13 +74,5 @@ public class Flight {
 
     public void setArrivalTime(String arrivalTime) {
         this.arrivalTime = arrivalTime;
-    }
-
-    public String getFlightDate() {
-        return flightDate;
-    }
-
-    public void setFlightDate(String flightDate) {
-        this.flightDate = flightDate;
     }
 }

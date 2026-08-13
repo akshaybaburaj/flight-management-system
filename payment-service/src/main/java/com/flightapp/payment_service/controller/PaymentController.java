@@ -3,10 +3,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+
+import com.flightapp.payment_service.event.BookingEvent;
 import com.flightapp.payment_service.event.PaymentEvent;
-import com.flightapp.payment_service.producer.PaymentProducer;
+import com.flightapp.payment_service.kafka.PaymentConsumer;
+import com.flightapp.payment_service.kafka.PaymentProducer;
 import com.stripe.Stripe;
 import com.stripe.model.checkout.Session;
 import com.stripe.param.checkout.SessionCreateParams;
@@ -23,15 +27,15 @@ public class PaymentController {
     private String apiKey;
 
     @GetMapping("/create-session")
-public void createSession(HttpServletResponse response) throws Exception {
+public void createSession(@RequestParam String pnr, HttpServletResponse response) throws Exception {
 
     Stripe.apiKey = apiKey;
 
     SessionCreateParams params =
             SessionCreateParams.builder()
                     .setMode(SessionCreateParams.Mode.PAYMENT)
-                    .setSuccessUrl("http://localhost:8084/success")
-                    .setCancelUrl("http://localhost:8084/cancel")
+                    .setSuccessUrl("http://localhost:8084/payment/success?pnr=" + pnr)
+                    .setCancelUrl("http://localhost:8084/payment/cancel?pnr=" + pnr)
                     .addLineItem(
                             SessionCreateParams.LineItem.builder()
                                     .setQuantity(1L)
@@ -56,10 +60,26 @@ public void createSession(HttpServletResponse response) throws Exception {
     response.sendRedirect(session.getUrl());
 }
 @GetMapping("/success")
-public String paymentSuccess() {
+public String paymentSuccess(@RequestParam String pnr) {
+
+    BookingEvent booking = PaymentConsumer.bookingCache.get(pnr);
+
+if (booking == null) {
+    return "Booking not found for PNR: " + pnr;
+}
 
     PaymentEvent event = new PaymentEvent();
-    event.setPnr("P123"); // TEMP (we improve later)
+
+    event.setPnr(booking.getPnr());
+    event.setFirstName(booking.getFirstName());
+    event.setLastName(booking.getLastName());
+    event.setGender(booking.getGender());
+    event.setDateOfBirth(booking.getDateOfBirth());
+    event.setNationality(booking.getNationality());
+    event.setPassportNumber(booking.getPassportNumber());
+    event.setFlightNumber(booking.getFlightNumber());
+    event.setFlightDate(booking.getFlightDate());
+    event.setAmount(booking.getAmount());
     event.setStatus("SUCCESS");
 
     paymentProducer.sendPaymentSuccess(event);
@@ -67,10 +87,10 @@ public String paymentSuccess() {
     return "Payment Successful!";
 }
 @GetMapping("/cancel")
-public String paymentFailed() {
+public String paymentFailed(@RequestParam String pnr) {
 
     PaymentEvent event = new PaymentEvent();
-    event.setPnr("P123"); // TEMP
+    event.setPnr(pnr); // TEMP
     event.setStatus("FAILED");
 
     paymentProducer.sendPaymentFailed(event);

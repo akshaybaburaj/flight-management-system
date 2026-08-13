@@ -1,6 +1,8 @@
 package com.flightapp.flight_service.config;
 
-import com.flightapp.flight_service.event.BookingEvent;
+import java.util.HashMap;
+import java.util.Map;
+
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.context.annotation.Bean;
@@ -11,18 +13,17 @@ import org.springframework.kafka.core.ConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.support.serializer.JsonDeserializer;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.flightapp.flight_service.event.PaymentEvent;
 
 @Configuration
 @EnableKafka
 public class KafkaConfig {
 
     @Bean
-    public ConsumerFactory<String, BookingEvent> consumerFactory() {
+    public ConsumerFactory<String, PaymentEvent> consumerFactory() {
 
-        JsonDeserializer<BookingEvent> deserializer =
-                new JsonDeserializer<>(BookingEvent.class);
+        JsonDeserializer<PaymentEvent> deserializer =
+                new JsonDeserializer<>(PaymentEvent.class);
 
         deserializer.addTrustedPackages("*");
 
@@ -39,9 +40,9 @@ public class KafkaConfig {
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, BookingEvent> kafkaListenerContainerFactory() {
+    public ConcurrentKafkaListenerContainerFactory<String, PaymentEvent> kafkaListenerContainerFactory() {
 
-        ConcurrentKafkaListenerContainerFactory<String, BookingEvent> factory =
+        ConcurrentKafkaListenerContainerFactory<String, PaymentEvent> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
 
         factory.setConsumerFactory(consumerFactory());

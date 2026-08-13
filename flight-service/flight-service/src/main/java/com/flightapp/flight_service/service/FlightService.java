@@ -20,18 +20,5 @@ public class FlightService {
 
     public Flight saveFlight(Flight flight) {
         return flightRepository.save(flight);
-
-        
     }
-    public Flight findByFlightNumber(String flightNumber) {
-    return flightRepository.findByFlightNumber(flightNumber);
-}
-
- public List<Flight> findByFlightNumberAndFlightDate(String flightNumber,String flightDate) {
-    return flightRepository.findByFlightNumberAndFlightDate(flightNumber,flightDate);
-}
-
-public List<Flight> findByRoute(String source, String destination) {
-    return flightRepository.findBySourceAndDestination(source, destination);
-}
 }

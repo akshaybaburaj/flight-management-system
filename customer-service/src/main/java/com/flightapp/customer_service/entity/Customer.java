@@ -16,6 +16,8 @@ public class Customer {
     private String firstName;
     private String lastName;
     private String gender;
+    private String status; // PENDING / CONFIRMED / CANCELLED
+    private Double amount;
 
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate dateOfBirth;
@@ -101,6 +103,21 @@ public class Customer {
     public void setFlightDate(LocalDate flightDate) {
         this.flightDate = flightDate;
     }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+    public Double getAmount() {
+    return amount;
+}
+
+public void setAmount(Double amount) {
+    this.amount = amount;
+}
 }
 
 

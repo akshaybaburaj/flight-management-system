@@ -1,0 +1,121 @@
+[33mcommit eeee1062dfe35ccaf040c4317cb0c8d7b556c429[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Akshay Baburaj <akshaybabuvk@gmail.com>
+Date:   Sat May 2 12:16:07 2026 +0530
+
+    Added kafka and payment service3
+
+[1mdiff --git a/payment-service/src/main/resources/application.properties b/payment-service/src/main/resources/application.properties[m
+[1mindex 244abad..8461d30 100644[m
+[1m--- a/payment-service/src/main/resources/application.properties[m
+[1m+++ b/payment-service/src/main/resources/application.properties[m
+[36m@@ -31,4 +31,3 @@[m [mspring.kafka.consumer.value-deserializer=org.springframework.kafka.support.seria[m
+ spring.kafka.consumer.properties.spring.json.trusted.packages=*[m
+ [m
+ #stripe key[m
+[31m-#stripe.api.key=sk_test_51TSLeNLAdHovBJNxpZsjnJLAd5H5QoTdIKcHUUTSVO2WnHwwhn1hcaOv5WxapnSEZFiu6XLD54sgp9V8FfjwG6nl00B2lREZ3F[m
+\ No newline at end of file[m
+
+[33mcommit b17ae0576198e01aa9278588ed527d193a7c175c[m
+Author: Akshay Baburaj <akshaybabuvk@gmail.com>
+Date:   Sat May 2 12:13:35 2026 +0530
+
+    Added kafka and payment service
+
+[1mdiff --git a/payment-service/src/main/resources/application.properties b/payment-service/src/main/resources/application.properties[m
+[1mindex b4c6b21..244abad 100644[m
+[1m--- a/payment-service/src/main/resources/application.properties[m
+[1m+++ b/payment-service/src/main/resources/application.properties[m
+[36m@@ -31,4 +31,4 @@[m [mspring.kafka.consumer.value-deserializer=org.springframework.kafka.support.seria[m
+ spring.kafka.consumer.properties.spring.json.trusted.packages=*[m
+ [m
+ #stripe key[m
+[31m-stripe.api.key=sk_test_51TSLeNLAdHovBJNxpZsjnJLAd5H5QoTdIKcHUUTSVO2WnHwwhn1hcaOv5WxapnSEZFiu6XLD54sgp9V8FfjwG6nl00B2lREZ3F[m
+\ No newline at end of file[m
+[32m+[m[32m#stripe.api.key=sk_test_51TSLeNLAdHovBJNxpZsjnJLAd5H5QoTdIKcHUUTSVO2WnHwwhn1hcaOv5WxapnSEZFiu6XLD54sgp9V8FfjwG6nl00B2lREZ3F[m
+\ No newline at end of file[m
+
+[33mcommit d228aa043551c7e69c94bdaffea265cc72b9f292[m
+Author: Akshay Baburaj <akshaybabuvk@gmail.com>
+Date:   Sat May 2 12:12:55 2026 +0530
+
+    Added kafka and payment service
+
+[1mdiff --git a/payment-service/src/main/resources/application.properties b/payment-service/src/main/resources/application.properties[m
+[1mindex 2eeee48..b4c6b21 100644[m
+[1m--- a/payment-service/src/main/resources/application.properties[m
+[1m+++ b/payment-service/src/main/resources/application.properties[m
+[36m@@ -31,4 +31,4 @@[m [mspring.kafka.consumer.value-deserializer=org.springframework.kafka.support.seria[m
+ spring.kafka.consumer.properties.spring.json.trusted.packages=*[m
+ [m
+ #stripe key[m
+[31m-stripe.api.key=${STRIPE_API_KEY}[m
+\ No newline at end of file[m
+[32m+[m[32mstripe.api.key=sk_test_51TSLeNLAdHovBJNxpZsjnJLAd5H5QoTdIKcHUUTSVO2WnHwwhn1hcaOv5WxapnSEZFiu6XLD54sgp9V8FfjwG6nl00B2lREZ3F[m
+\ No newline at end of file[m
+
+[33mcommit 8bc69bec9e42b49afc5d8e9f1d8e283a5813107e[m
+Author: Akshay Baburaj <akshaybabuvk@gmail.com>
+Date:   Sat May 2 12:03:31 2026 +0530
+
+    Added kafka and payment service
+
+[1mdiff --git a/payment-service/src/main/resources/application.properties b/payment-service/src/main/resources/application.properties[m
+[1mindex b4c6b21..2eeee48 100644[m
+[1m--- a/payment-service/src/main/resources/application.properties[m
+[1m+++ b/payment-service/src/main/resources/application.properties[m
+[36m@@ -31,4 +31,4 @@[m [mspring.kafka.consumer.value-deserializer=org.springframework.kafka.support.seria[m
+ spring.kafka.consumer.properties.spring.json.trusted.packages=*[m
+ [m
+ #stripe key[m
+[31m-stripe.api.key=sk_test_51TSLeNLAdHovBJNxpZsjnJLAd5H5QoTdIKcHUUTSVO2WnHwwhn1hcaOv5WxapnSEZFiu6XLD54sgp9V8FfjwG6nl00B2lREZ3F[m
+\ No newline at end of file[m
+[32m+[m[32mstripe.api.key=${STRIPE_API_KEY}[m
+\ No newline at end of file[m
+
+[33mcommit 015b170d70cf8c89db3a2e03596c1a9fdc89bd5a[m
+Author: Akshay Baburaj <akshaybabuvk@gmail.com>
+Date:   Sat May 2 12:00:44 2026 +0530
+
+    Added kafka and payment service
+
+[1mdiff --git a/payment-service/src/main/resources/application.properties b/payment-service/src/main/resources/application.properties[m
+[1mnew file mode 100644[m
+[1mindex 0000000..b4c6b21[m
+[1m--- /dev/null[m
+[1m+++ b/payment-service/src/main/resources/application.properties[m
+[36m@@ -0,0 +1,34 @@[m
+[32m+[m[32m# ===============================[m
+[32m+[m[32m# SERVER[m
+[32m+[m[32m# ===============================[m
+[32m+[m[32mserver.port=8084[m
+[32m+[m
+[32m+[m[32m# ===============================[m
+[32m+[m[32m# ORACLE DATABASE CONFIG[m
+[32m+[m[32m# ===============================[m
+[32m+[m[32mspring.datasource.url=jdbc:oracle:thin:@localhost:1521/XEPDB1[m
+[32m+[m[32mspring.datasource.username=payment_user[m
+[32m+[m[32mspring.datasource.password=payment123[m
+[32m+[m[32mspring.datasource.driver-class-name=oracle.jdbc.OracleDriver[m
+[32m+[m
+[32m+[m[32m# ===============================[m
+[32m+[m[32m# JPA[m
+[32m+[m[32m# ===============================[m
+[32m+[m[32mspring.jpa.hibernate.ddl-auto=update[m
+[32m+[m[32mspring.jpa.show-sql=true[m
+[32m+[m
+[32m+[m[32m# ===============================[m
+[32m+[m[32m# KAFKA[m
+[32m+[m[32m# ===============================[m
+[32m+[m[32mspring.kafka.bootstrap-servers=localhost:9092[m
+[32m+[m[32mspring.kafka.consumer.group-id=payment-group[m
+[32m+[m[32mspring.kafka.consumer.auto-offset-reset=earliest[m
+[32m+[m[32mspring.kafka.producer.key-serializer=org.apache.kafka.common.serialization.StringSerializer[m
+[32m+[m[32mspring.kafka.producer.value-serializer=org.springframework.kafka.support.serializer.JsonSerializer[m
+[32m+[m
+[32m+[m[32mspring.kafka.consumer.key-deserializer=org.apache.kafka.common.serialization.StringDeserializer[m
+[32m+[m[32mspring.kafka.consumer.value-deserializer=org.springframework.kafka.support.serializer.JsonDeserializer[m
+[32m+[m[32mspring.kafka.consumer.properties.spring.json.trusted.packages=*[m
+[32m+[m
+[32m+[m[32m#stripe key[m
+[32m+[m[32mstripe.api.key=sk_test_51TSLeNLAdHovBJNxpZsjnJLAd5H5QoTdIKcHUUTSVO2WnHwwhn1hcaOv5WxapnSEZFiu6XLD54sgp9V8FfjwG6nl00B2lREZ3F[m
+\ No newline at end of file[m
